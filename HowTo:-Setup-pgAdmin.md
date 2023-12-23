@@ -1,0 +1,17 @@
+If you don't have a universal database IDE like DataGrip, I prepared another docker container for pgAdmin4.
+[You can install pgAdmin4 yourself](https://www.pgadmin.org/download/) or set up the container with `docker compose up pgAdmin`. 
+You can then access it via your web browser by visiting http://localhost:5050/browser/.
+
+1. Open pgAdmin4 or if you used the container, visit http://localhost:5050/browser/
+1.1 The credentials are in the “docker-compose.yaml”, the default username is “postgres@navislamia.com” and passwort is “N@vislam1a”.
+1.2 Add a new server
+![image](https://github.com/rzLabs/Navislamia/assets/38442981/2009c0ed-07dd-44d0-bfb1-12c9ebaf1544)
+In tab “General” you can enter any name you want to display the server as. Switch to tab “Connection”, there you will need an IP.
+To get the IP of the container run the command `docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' navislamia-db-1` and paste this into “Host name/address”. In my case this is 172.19.0.2. 
+This is how it should look like.
+
+![image](https://github.com/rzLabs/Navislamia/assets/38442981/f1370047-c131-422b-a902-0a2fa1c11b44)
+
+If you changed the name of the containers you can run your containers and check with `docker ps` which name your database uses — this is db-1 by default.
+
+![image](https://github.com/rzLabs/Navislamia/assets/38442981/9dd0f8ce-9d43-4060-8251-d3f77afa4f84)
